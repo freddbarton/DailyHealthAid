@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyHealthAid - Your Diabetic Care Solution</title>
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #2a6d38;
+            --primary-light: #4caf50;
+            --secondary: #1976d2;
+            --accent: #ff9800;
+            --light: #f5f9f5;
+            --dark: #263238;
+            --gray: #78909c;
+            --light-gray: #cfd8dc;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            padding-top: 80px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1565c0;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Article Section */
+        .article {
+            background-color: var(--light);
+        }
+
+        .article-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--light-gray);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Privacy Policy Page */
+        .privacy-policy {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .privacy-content {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .privacy-section {
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                box-shadow: var(--shadow);
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+
+            nav ul li {
+                margin: 1rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Daily<span>HealthAid</span></a>
+            <button class="mobile-menu-btn">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Simplify Your Diabetic Care Journey</h1>
+            <p>Discover our wide selection of diabetic supplies, including testing equipment, compression socks, and specialized footwear for comfortable daily care.</p>
+            <a href="#article" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Products & Services</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Testing Equipment</h3>
+                    <p>Accurate and easy-to-use glucose monitors, test strips, and lancets to help you manage your diabetes effectively.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧦</div>
+                    <h3>Compression Socks</h3>
+                    <p>Premium quality compression socks designed to improve circulation and reduce swelling in your feet and legs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👟</div>
+                    <h3>Specialized Footwear</h3>
+                    <p>Comfortable and supportive diabetic shoes that reduce pressure points and minimize the risk of foot complications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Section -->
+    <section class="article" id="article">
+        <div class="container">
+            <div class="article-content">
+                <h1>Simplify Your Wellness Journey With Smart Guidance</h1>
+                <div class="article-meta">
+                    <span>Published on: June 15, 2023</span>
+                    <span>Author: Dr. Sarah Johnson</span>
+                </div>
+                
+                <p>Living with diabetes requires constant attention to detail, from monitoring blood sugar levels to making careful dietary choices and maintaining proper foot care. For many individuals, this daily management can feel overwhelming, especially when navigating the vast array of products and information available. The key to simplifying this journey lies in adopting a structured approach that combines reliable products, evidence-based knowledge, and personalized strategies that work for your unique situation.</p>
+                
+                <p>Diabetes management has evolved significantly over the past decade, with technological advancements making it easier than ever to track health metrics and access supportive products. However, this proliferation of options can also create confusion. How do you determine which glucose monitor provides the most accurate readings? Which compression socks offer the right level of support without compromising comfort? What features should you look for in diabetic footwear? These are all critical questions that deserve thoughtful answers.</p>
+                
+                <p>One of the most effective ways to streamline your diabetic care routine is to seek out comprehensive resources that consolidate quality information and products in one place. By partnering with trusted providers who specialize in diabetic supplies, you can eliminate the guesswork and ensure you're using products that meet rigorous standards. For those looking to explore a curated selection of high-quality diabetic care products, <a href="https://aspedan.com/" target="_blank">visit here</a> to discover solutions that can simplify your daily routine.</p>
+                
+                <p>Testing equipment forms the foundation of effective diabetes management. Modern glucose monitoring systems have come a long way from the basic kits of the past. Today's devices offer features like Bluetooth connectivity to sync with smartphone apps, large displays for easy reading, and minimal-pain lancet systems. When selecting a glucose monitor, consider factors such as testing speed, accuracy, cost of test strips, and overall ease of use. Many modern systems also include data management capabilities that help you and your healthcare provider identify patterns and make informed adjustments to your treatment plan.</p>
+                
+                <p>Regular monitoring provides the data necessary to make informed decisions about medication, diet, and activity levels. It empowers individuals to understand how different factors affect their blood sugar levels, creating opportunities for proactive management rather than reactive responses. Establishing a consistent testing routine reduces anxiety around blood sugar fluctuations and provides a sense of control over one's health journey.</p>
+                
+                <p>Compression socks represent another essential component of diabetic care, particularly for those experiencing circulation issues or peripheral edema. These specialized garments apply gentle pressure to the legs and feet, promoting blood flow back to the heart and reducing swelling. For individuals with diabetes, improved circulation isn't just about comfort—it's a crucial element in preventing serious complications like ulcers and infections.</p>
+                
+                <p>When selecting compression socks, it's important to consider the level of compression, which is measured in millimeters of mercury (mmHg). Mild compression (8-15 mmHg) is typically sufficient for everyday wear and mild swelling, while moderate compression (15-20 mmHg) is often recommended for more significant circulation issues. The material composition also matters—look for breathable, moisture-wicking fabrics that keep feet dry and comfortable throughout the day.</p>
+                
+                <p>Proper footwear is perhaps one of the most overlooked aspects of diabetic care, despite its critical importance. Diabetic neuropathy can reduce sensation in the feet, making it difficult to detect injuries, pressure points, or irritation from ill-fitting shoes. Specialized diabetic footwear addresses these concerns through design elements such as extra depth accommodations for custom orthotics, seamless interiors to prevent rubbing, and rigid soles that protect against punctures from sharp objects.</p>
+                
+                <p>Beyond these specific product categories, successful diabetes management relies on developing a holistic approach that integrates multiple aspects of self-care. Education plays a vital role in this process—understanding how different foods affect blood sugar, recognizing the signs of hypoglycemia and hyperglycemia, and knowing when to seek medical attention are all essential skills. Many people find value in working with diabetes educators who can provide personalized guidance and support.</p>
+                
+                <p>Technology continues to revolutionize diabetes care, with continuous glucose monitors (CGMs) and insulin pumps offering unprecedented levels of control and convenience. These systems can automatically track glucose levels throughout the day and night, alerting users to dangerous highs and lows before they become critical. While these advanced systems represent a significant investment, many users find the peace of mind and reduced management burden well worth the cost.</p>
+                
+                <p>Nutrition management remains a cornerstone of diabetes control, and modern tools have made this easier than ever. Mobile apps can help track carbohydrate intake, scan food barcodes for nutritional information, and even suggest meal options based on personal preferences and blood sugar goals. These digital solutions take much of the guesswork out of meal planning, making it simpler to maintain a balanced diet that supports stable glucose levels.</p>
+                
+                <p>Physical activity presents both challenges and opportunities for individuals with diabetes. Exercise generally helps improve insulin sensitivity and supports weight management, but it requires careful planning to avoid dangerous blood sugar fluctuations. Learning how to adjust food intake and medication around activity levels is a skill that develops over time, often with guidance from healthcare providers. The availability of comfortable, supportive footwear and clothing makes it easier to incorporate regular movement into daily routines.</p>
+                
+                <p>Mental and emotional health considerations are equally important in the diabetes journey. The constant demands of self-management can lead to burnout, anxiety, and depression if not addressed proactively. Building a strong support network—including healthcare providers, family members, friends, and peer groups—creates a safety net for challenging times. Many find value in connecting with others who understand the daily realities of living with diabetes, whether through local support groups or online communities.</p>
+                
+                <p>Financial aspects of diabetes care cannot be overlooked, as the costs of supplies and medications can create significant burdens. Investigating insurance coverage, manufacturer assistance programs, and generic alternatives can help manage expenses. Some suppliers offer subscription services or bulk purchase discounts that make ongoing costs more predictable and manageable.</p>
+                
+                <p>Travel with diabetes requires additional planning but shouldn't be discouraged. Creating a comprehensive travel kit with all necessary supplies, plus extras in case of delays or emergencies, ensures that adventures can be enjoyed with confidence. Researching healthcare resources at destinations and carrying appropriate documentation can address potential concerns before they become problems.</p>
+                
+                <p>As research continues to advance our understanding of diabetes, new products and strategies emerge regularly. Staying informed about developments in the field allows individuals to take advantage of innovations that might simplify their management routine or improve outcomes. However, it's important to evaluate new products critically and consult with healthcare providers before making significant changes to established routines.</p>
+                
+                <p>Ultimately, simplifying the diabetes journey comes down to identifying reliable resources, establishing consistent routines, and utilizing products that genuinely meet individual needs. By focusing on quality over quantity and seeking out comprehensive solutions, the daily management of diabetes can become less burdensome and more effective. The goal isn't perfection but rather sustainable habits that support long-term health and well-being.</p>
+                
+                <p>Remember that every person's experience with diabetes is unique, and strategies that work for one individual may need adjustment for another. Regular communication with healthcare providers ensures that management plans remain appropriate as circumstances change over time. With the right tools, knowledge, and support, living well with diabetes is an achievable goal for millions of people.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About DailyHealthAid</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Your Trusted Partner in Diabetic Care</h2>
+                    <p>DailyHealthAid was founded with a simple mission: to make quality diabetic supplies accessible and affordable for everyone. Since our establishment in 2010, we've helped thousands of customers manage their diabetes more effectively through our curated selection of products and educational resources.</p>
+                    <p>Our team includes certified diabetes educators, nutritionists, and healthcare professionals who ensure that our product recommendations meet the highest standards of safety and efficacy. We continuously evaluate new products and technologies to bring our customers the most advanced solutions for diabetic care.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">13+</div>
+                            <div class="stat-text">Years of Service</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-text">Customers Served</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">200+</div>
+                            <div class="stat-text">Products Available</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Have questions about our products or need assistance with your order? Our customer service team is here to help.</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Health Avenue, Care City, CC 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>(800) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@dailyhealthaid.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>DailyHealthAid</h3>
+                    <p>Your trusted partner for diabetic supplies and wellness products. We're committed to helping you live a healthier, more comfortable life.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">Testing Equipment</a></li>
+                        <li><a href="#">Compression Socks</a></li>
+                        <li><a href="#">Specialized Footwear</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates and health tips.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 DailyHealthAid. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        menuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!nav.contains(e.target) && !menuBtn.contains(e.target)) {
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
